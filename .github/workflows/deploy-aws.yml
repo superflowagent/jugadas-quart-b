@@ -1,6 +1,6 @@
 # Publica la pizarra en AWS (S3 + CloudFront) en cada push a main.
-# URL: https://jugadasquart.vromero.es (CNAME en IONOS a d23a188u0rifdl.cloudfront.net; bucket
-# jugadas-quart-b-web-781994662521, distribución E30KNU6HXQ7NSA).
+# URL: https://jugadasquart.vromero.es (CNAME en IONOS a d2k63wmutwb7ia.cloudfront.net; bucket
+# jugadas-quart-b-web-921810471265, distribución E9A7OJOX9BGT9).
 name: Publicar en AWS
 
 on:
@@ -19,14 +19,14 @@ jobs:
       id-token: write
       contents: read
     env:
-      WEB_BUCKET: jugadas-quart-b-web-781994662521
-      SITE_URL: https://d23a188u0rifdl.cloudfront.net
+      WEB_BUCKET: jugadas-quart-b-web-921810471265
+      SITE_URL: https://d2k63wmutwb7ia.cloudfront.net
     steps:
       - uses: actions/checkout@v4
 
       - uses: aws-actions/configure-aws-credentials@v4
         with:
-          role-to-assume: arn:aws:iam::781994662521:role/jugadas-quart-b-github-deploy
+          role-to-assume: arn:aws:iam::921810471265:role/jugadas-quart-b-github-deploy
           aws-region: eu-north-1
 
       - name: Subir la web a S3
